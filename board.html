@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;800&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="board-page">
+  <!-- Click-to-start overlay: browsers require a click before sound can play -->
+  <div id="startOverlay" class="start-overlay">
+    <div>
+      <div class="start-title" id="startTitle"></div>
+      <button class="big-btn" id="startBtn">Click to start (enables sound)</button>
+      <p class="hint">Press <kbd>F</kbd> for full screen</p>
+    </div>
+  </div>
+
+  <main class="board">
+    <!-- Scores -->
+    <section class="scorebar">
+      <div class="team" data-team="0">
+        <div class="team-name"></div>
+        <div class="team-score"></div>
+      </div>
+      <div class="bank">
+        <div class="bank-label">Round points</div>
+        <div class="bank-value" id="bank">0</div>
+        <div class="multiplier" id="multiplier"></div>
+      </div>
+      <div class="team" data-team="1">
+        <div class="team-name"></div>
+        <div class="team-score"></div>
+      </div>
+    </section>
+
+    <!-- TITLE SCREEN -->
+    <section class="view view-title" id="viewTitle">
+      <div class="marquee">
+        <h1 id="gameTitle"></h1>
+      </div>
+      <p class="tagline">We surveyed the office. The top answers are on the board.</p>
+    </section>
+
+    <!-- MAIN ROUND -->
+    <section class="view view-round" id="viewRound">
+      <div class="round-label" id="roundLabel"></div>
+      <div class="question" id="question"></div>
+      <div class="grid" id="grid"></div>
+      <div class="strike-pips" id="strikePips"></div>
+    </section>
+
+    <!-- LIGHTNING ROUND -->
+    <section class="view view-lightning" id="viewLightning">
+      <div class="lightning-head">
+        <div class="round-label">⚡ Lightning Round</div>
+        <div class="timer" id="timer"></div>
+      </div>
+      <div class="lightning-cols">
+        <div class="lcol" id="lcol0"></div>
+        <div class="lcol" id="lcol1"></div>
+      </div>
+      <div class="lightning-total">
+        <span>Total</span><strong id="ltotal">0</strong><span class="target" id="ltarget"></span>
+      </div>
+    </section>
+
+    <!-- WINNER -->
+    <section class="view view-final" id="viewFinal">
+      <div class="final-kicker">And the winner is…</div>
+      <div class="final-winner" id="finalWinner"></div>
+      <div class="final-scores" id="finalScores"></div>
+    </section>
+  </main>
+
+  <div class="strike-overlay" id="strikeOverlay"></div>
+  <div class="confetti" id="confetti"></div>
+
+  <script src="data/questions.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/board.js"></script>
+</body>
+</html>

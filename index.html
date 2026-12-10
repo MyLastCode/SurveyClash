@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Survey Showdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;800&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="landing">
+    <div>
+      <h1 id="title">Survey Showdown</h1>
+      <p>A survey-says party game for the office. Two teams try to guess the most popular answers to survey questions.</p>
+
+      <div class="choices">
+        <a class="choice" href="board.html" target="survey-board">
+          <b>📺 Game Board</b>
+          <span>Put this on the projector or TV. Press <kbd>F</kbd> for full screen.</span>
+        </a>
+        <a class="choice" href="host.html" target="survey-host">
+          <b>🎤 Host Console</b>
+          <span>Keep this on your own laptop screen. It shows every answer and runs the game.</span>
+        </a>
+      </div>
+
+      <div class="steps">
+        <b>Setup:</b> open both pages <em>in the same browser</em> on the same computer. Drag the Board window
+        to the projector (or use "Extend display"), then run everything from the Host Console. The two pages stay in sync.
+        Only one screen? Open just the Board and use the keyboard shortcuts listed in the Host Console.
+      </div>
+    </div>
+  </main>
+  <script src="data/questions.js"></script>
+  <script>
+    document.getElementById("title").textContent = window.GAME_DATA.title;
+    document.title = window.GAME_DATA.title;
+  </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host Console</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="host-page">
+  <header class="host-top">
+    <div class="host-brand"><span id="hostTitle"></span> <em>Host Console</em></div>
+    <nav class="phase-tabs" id="phaseTabs">
+      <button data-phase="title">Title</button>
+      <button data-phase="round">Rounds</button>
+      <button data-phase="lightning">Lightning</button>
+      <button data-phase="final">Winner</button>
+    </nav>
+    <div class="host-actions">
+      <button id="openBoard" class="primary">Open Board ↗</button>
+      <label class="check"><input type="checkbox" id="hostSound" /> Sound here</label>
+      <button id="resetGame" class="danger">Reset game</button>
+    </div>
+  </header>
+
+  <main class="host-main">
+    <!-- TEAMS -->
+    <section class="panel teams-panel">
+      <h2>Teams</h2>
+      <div class="host-teams" id="hostTeams"></div>
+    </section>
+
+    <!-- ROUND CONTROLS -->
+    <section class="panel round-panel" id="roundPanel">
+      <div class="panel-head">
+        <h2>Round <span id="hRoundNum"></span></h2>
+        <div class="round-nav">
+          <button id="prevRound">◀ Prev</button>
+          <select id="roundSelect"></select>
+          <button id="nextRound">Next ▶</button>
+        </div>
+      </div>
+      <div class="h-question" id="hQuestion"></div>
+      <div class="h-meta">
+        <span id="hMultiplier"></span>
+        <label class="check"><input type="checkbox" id="showQ" /> Show question on board</label>
+      </div>
+
+      <ol class="h-answers" id="hAnswers"></ol>
+
+      <div class="h-row">
+        <div class="h-bank">Bank: <strong id="hBank">0</strong></div>
+        <div class="h-strikes">Strikes: <span id="hStrikes"></span></div>
+      </div>
+
+      <div class="h-buttons">
+        <button id="strikeBtn" class="danger big">✕ Strike <kbd>X</kbd></button>
+        <button id="buzzBtn">Single ✕ <kbd>B</kbd></button>
+        <button id="clearStrikes">Clear strikes <kbd>C</kbd></button>
+        <button id="revealAll">Reveal remaining <kbd>R</kbd></button>
+      </div>
+
+      <div class="h-award" id="hAward"></div>
+    </section>
+
+    <!-- LIGHTNING ROUND -->
+    <section class="panel lightning-panel" id="lightningPanel">
+      <div class="panel-head">
+        <h2>⚡ Lightning Round <small id="hLTotal"></small></h2>
+        <div class="h-buttons">
+          <button id="timerP1"></button>
+          <button id="timerP2"></button>
+          <button id="timerPause">Pause / resume</button>
+          <button id="timerStop">Clear timer</button>
+          <button id="dupeBtn">Duplicate answer buzz</button>
+          <label class="check"><input type="checkbox" id="hideP1" /> Hide Player 1 on board</label>
+          <button id="celebrate" class="primary">🎉 Celebrate</button>
+          <button id="resetLightning" class="danger">Clear</button>
+        </div>
+      </div>
+      <div class="l-table" id="lTable"></div>
+    </section>
+
+    <!-- HELP -->
+    <section class="panel help-panel">
+      <h2>How to run a round</h2>
+      <ol class="howto">
+        <li><b>Face-off:</b> read the question. One player from each team buzzes in. Reveal their answer (<kbd>1</kbd>–<kbd>8</kbd>) or hit <b>Single ✕</b> if it's not on the board. The higher answer wins; that team picks <b>Play</b> or <b>Pass</b>. Then mark the team that's playing as <b>in control</b>.</li>
+        <li><b>Play:</b> the controlling team takes turns answering. Correct = reveal. Wrong = <b>Strike</b>.</li>
+        <li><b>3 strikes:</b> the other team huddles and gets <b>one</b> guess to steal. If it's right, reveal it and award the bank to the stealing team. If not, <b>Single ✕</b> and award the bank to the original team.</li>
+        <li>Award the bank, then <b>Reveal remaining</b> answers (they don't add points) and go to the <b>Next</b> round.</li>
+        <li>After the last round: the winning team picks two players for the <b>Lightning Round</b>.</li>
+      </ol>
+      <h3>Keyboard shortcuts (work on Board or Host)</h3>
+      <div class="shortcuts">
+        <span><kbd>1</kbd>–<kbd>8</kbd> reveal / hide answer</span>
+        <span><kbd>X</kbd> strike</span>
+        <span><kbd>B</kbd> single ✕</span>
+        <span><kbd>C</kbd> clear strikes</span>
+        <span><kbd>R</kbd> reveal remaining</span>
+        <span><kbd>[</kbd> award left team</span>
+        <span><kbd>]</kbd> award right team</span>
+        <span><kbd>→</kbd>/<kbd>N</kbd> next round</span>
+        <span><kbd>←</kbd> previous round</span>
+        <span><kbd>Q</kbd> show/hide question</span>
+        <span><kbd>F</kbd> full screen (Board)</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/questions.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/host.js"></script>
+</body>
+</html>
