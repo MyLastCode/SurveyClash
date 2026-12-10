@@ -20,7 +20,7 @@
 .theme-christmas .board,
 .theme-christmas .landing { position: relative; z-index: 1; }
 
-.xmas-far { position: absolute; inset: 0; filter: blur(7px); }
+.xmas-far { position: absolute; inset: 0; filter: blur(11px); }
 .xmas-far .moon {
   position: absolute; right: 8%; top: 10%; width: 14vh; height: 14vh; border-radius: 50%;
   background: #fdf6dc; box-shadow: 0 0 80px 30px rgba(253, 246, 220, .35);
@@ -33,9 +33,9 @@
 }
 @keyframes bokeh { from { opacity: .12; transform: scale(.9); } to { opacity: .32; transform: scale(1.1); } }
 
-.xmas-snow { position: absolute; inset: 0; width: 100%; height: 100%; filter: blur(.6px); }
+.xmas-snow { position: absolute; inset: 0; width: 100%; height: 100%; filter: blur(1.2px); }
 
-.xmas-near { position: absolute; inset: 0; filter: blur(3px); }
+.xmas-near { position: absolute; inset: 0; filter: blur(6px); }
 .xmas-art svg { width: 100%; height: 100%; display: block; }
 .xmas-art.near { position: absolute; bottom: -1vh; }
 .snowman { height: 46vh; aspect-ratio: 2 / 3; }
@@ -50,7 +50,7 @@
 .gift.g3 { right: 28vw; }
 
 /* string lights (kept nearly sharp — they're the frame for the board) */
-.xmas-lights { position: absolute; inset: 0 0 auto 0; height: 20vh; z-index: 2; filter: blur(.4px); }
+.xmas-lights { position: absolute; inset: 0 0 auto 0; height: 20vh; z-index: 2; filter: blur(.9px); }
 .xmas-lights .wire { position: absolute; left: 0; top: 0; overflow: visible; }
 .xmas-lights .wire path { fill: none; stroke: #0f2a17; stroke-width: 3; }
 .bulb {
