@@ -1,0 +1,124 @@
+/* ============================================================
+   Christmas theme — only applies when <body> has .theme-christmas
+   (set by js/theme-christmas.js when GAME_DATA.theme is "christmas")
+   ============================================================ */
+.theme-christmas {
+  --bg-1: #070b22;
+  --bg-2: #13235a;
+  --panel: rgba(14, 20, 52, 0.62);
+  --tile: #b3132b;
+  --tile-edge: #ffcf3f;
+  --tile-back: #fff8e7;
+  --tile-back-text: #2a0b12;
+  --accent: #ffcf3f;
+  --accent-2: #4fe08a;
+  --pine: #1f7a3e;
+}
+
+/* ---------- background scene ---------- */
+.xmas-scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.theme-christmas .board,
+.theme-christmas .landing { position: relative; z-index: 1; }
+
+.xmas-far { position: absolute; inset: 0; filter: blur(7px); }
+.xmas-far .moon {
+  position: absolute; right: 8%; top: 10%; width: 14vh; height: 14vh; border-radius: 50%;
+  background: #fdf6dc; box-shadow: 0 0 80px 30px rgba(253, 246, 220, .35);
+}
+.xmas-far .hills { position: absolute; left: 0; bottom: 0; width: 100%; height: 34vh; }
+.xmas-far .far-tree { position: absolute; bottom: 14vh; aspect-ratio: 2 / 3; opacity: .75; }
+.bokeh {
+  position: absolute; border-radius: 50%; opacity: .22; filter: blur(8px);
+  animation: bokeh 7s ease-in-out infinite alternate;
+}
+@keyframes bokeh { from { opacity: .12; transform: scale(.9); } to { opacity: .32; transform: scale(1.1); } }
+
+.xmas-snow { position: absolute; inset: 0; width: 100%; height: 100%; filter: blur(.6px); }
+
+.xmas-near { position: absolute; inset: 0; filter: blur(3px); }
+.xmas-art svg { width: 100%; height: 100%; display: block; }
+.xmas-art.near { position: absolute; bottom: -1vh; }
+.snowman { height: 46vh; aspect-ratio: 2 / 3; }
+.snowman.left { left: 1vw; }
+.snowman.right { right: 1vw; transform: scaleX(-1); }
+.tree { height: 58vh; aspect-ratio: 2 / 3; bottom: -2vh !important; }
+.tree.left { left: 15vw; }
+.tree.right { right: 15vw; }
+.gift { width: 9vh; aspect-ratio: 10 / 9; }
+.gift.g1 { left: 27vw; }
+.gift.g2 { left: 33vw; width: 7vh; }
+.gift.g3 { right: 28vw; }
+
+/* string lights (kept nearly sharp — they're the frame for the board) */
+.xmas-lights { position: absolute; inset: 0 0 auto 0; height: 20vh; z-index: 2; filter: blur(.4px); }
+.xmas-lights .wire { position: absolute; left: 0; top: 0; overflow: visible; }
+.xmas-lights .wire path { fill: none; stroke: #0f2a17; stroke-width: 3; }
+.bulb {
+  position: absolute; width: 14px; height: 22px; margin-left: -7px; transform-origin: 50% 0;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+.bulb::before { /* socket */
+  content: ""; position: absolute; left: 3px; top: 0; width: 8px; height: 6px; border-radius: 2px; background: #1b3a22;
+}
+.bulb::after { /* glass */
+  content: ""; position: absolute; left: 0; top: 5px; width: 14px; height: 18px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: radial-gradient(circle at 40% 35%, #fff 0 12%, var(--c) 45%);
+  box-shadow: 0 0 14px 4px var(--c), 0 0 34px 10px color-mix(in srgb, var(--c) 45%, transparent);
+}
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+/* ---------- board: frosted glass so the blurred scene shows through ---------- */
+.theme-christmas .board { padding-top: 9vh; padding-left: 3.5vw; padding-right: 3.5vw; }
+.theme-christmas .team,
+.theme-christmas .bank,
+.theme-christmas .grid,
+.theme-christmas .lcol {
+  background: rgba(10, 16, 46, .58);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-color: rgba(255, 207, 63, .55);
+}
+.theme-christmas .grid { box-shadow: 0 20px 60px rgba(0, 0, 0, .45), inset 0 0 30px rgba(0, 0, 0, .35); }
+
+/* tiles: holiday red with gold trim, evergreen points */
+.theme-christmas .tile-front {
+  background: linear-gradient(180deg, #d42a3a, #9c0f24);
+  border-color: var(--tile-edge); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .25);
+}
+.theme-christmas .tile.empty .tile-front { background: rgba(20, 24, 58, .55); border-color: rgba(255, 255, 255, .08); }
+.theme-christmas .num { background: #5c0a17; border-color: var(--tile-edge); }
+.theme-christmas .pts { background: var(--pine); }
+.theme-christmas .lrow > span { background: linear-gradient(180deg, #d42a3a, #9c0f24); border-color: var(--tile-edge); }
+.theme-christmas .lrow.shown > span { background: var(--tile-back); color: var(--tile-back-text); }
+
+/* title marquee: candy-cane frame */
+.theme-christmas .marquee {
+  border: 0; padding: 14px; border-radius: 30px;
+  background: repeating-linear-gradient(45deg, #e3263a 0 22px, #fff 22px 44px);
+  box-shadow: 0 0 80px rgba(255, 207, 63, .3);
+}
+.theme-christmas .marquee h1 { background: #0e1640; text-shadow: 0 6px 0 #b3132b, 0 0 40px rgba(255,255,255,.3); padding: 3vh 4vw; }
+.theme-christmas .subtitle {
+  display: block; font-family: var(--body); font-weight: 800; font-size: clamp(1rem, 2.4vw, 2rem);
+  letter-spacing: .3em; text-transform: uppercase; color: var(--accent-2); margin-top: 1vh; text-shadow: none;
+}
+.theme-christmas .tagline {
+  color: #fff; padding: .5em 1.2em; border-radius: 99px;
+  background: rgba(10, 16, 46, .7); backdrop-filter: blur(8px);
+}
+
+/* landing page cards get the frosted look too */
+.theme-christmas .landing .choice { background: rgba(10, 16, 46, .62); backdrop-filter: blur(12px); border-color: rgba(255, 207, 63, .45); }
+.theme-christmas .landing h1 { text-shadow: 0 6px 0 #b3132b; }
+.theme-christmas .landing p, .theme-christmas .landing .steps { color: #dfe6ff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb, .bokeh { animation: none; }
+}
+
+/* lightning total sits over the bright snow, so give it a frosted backing */
+.theme-christmas .lightning-total {
+  align-self: center; padding: .2em 1.4em; border-radius: 99px; color: #fff;
+  background: rgba(10, 16, 46, .75); backdrop-filter: blur(10px); border: 2px solid rgba(255, 207, 63, .55);
+}
+.theme-christmas .lightning-total .target { color: #c9d2ff; }

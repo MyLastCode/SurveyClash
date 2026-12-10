@@ -3,7 +3,7 @@
 A survey-says party game for the office: two teams guess the most popular answers to survey questions.
 It's a static website (plain HTML/CSS/JS, no build step), so it runs straight from **GitHub Pages**, or offline by double-clicking `index.html`.
 
-| Game Board (projector) | Host Console (your laptop) |
+| Game Board (projector, Christmas theme) | Host Console (your laptop) |
 |---|---|
 | ![Board](docs/board.png) | ![Host](docs/host.png) |
 
@@ -55,6 +55,15 @@ Progress is saved automatically, so you won't lose the game if you refresh. Use 
 | `→` or `N` / `←` | Next / previous round |
 | `Q` | Show / hide the question on the board |
 | `F` | Full screen (Board) |
+
+## Christmas theme
+
+The board ships with a holiday theme: a blurred winter scene (snowmen, trees, presents and a moonlit sky) behind
+frosted-glass panels, twinkling string lights across the top and falling snow.
+
+- Switch it off by setting `theme: "classic"` in `data/questions.js`, or preview either look by adding `?theme=classic` or `?theme=christmas` to the board's URL.
+- Change the line under the title with `subtitle` (for example `"Holiday Edition"`, or `""` for none).
+- The artwork is drawn in `js/theme-christmas.js` and styled in `css/theme-christmas.css`, so there are no image files to manage.
 
 ## Customizing questions
 

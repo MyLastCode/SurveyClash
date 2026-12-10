@@ -4,6 +4,8 @@
  * ============================================================
  *
  *  - title:      Shown on the board.
+ *  - subtitle:   Optional smaller line under the title (leave "" for none).
+ *  - theme:      "christmas" (snowy holiday scene) or "classic" (plain).
  *  - teams:      Starting team names (can also be renamed live from the Host Console).
  *  - rounds:     Main survey rounds. Each round has:
  *        question    The survey question the host reads.
@@ -23,6 +25,8 @@
  */
 window.GAME_DATA = {
   title: "Survey Showdown",
+  subtitle: "Holiday Edition",
+  theme: "christmas",
   teams: ["Team Coffee", "Team Donuts"],
 
   rounds: [

@@ -8,6 +8,7 @@
   document.title = D.title + " — Board";
   $("startTitle").textContent = D.title;
   $("gameTitle").textContent = D.title;
+  $("gameSubtitle").textContent = D.subtitle || "";
 
   // ----- start overlay / sound unlock -----
   $("startBtn").addEventListener("click", () => {
