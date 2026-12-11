@@ -34,7 +34,7 @@ css/style.css       All styling (colors are in :root at the top)
 ## Running it on game day
 
 1. Open the site, then open **Host Console** on your laptop and click **Open Board ↗**.
-2. Drag the Board window onto the projector screen and press **F** for full screen. Click once on the Board to turn on sound.
+2. Drag the Board window onto the projector screen, then click **Click to start**. That turns on sound and switches the Board to full screen. Press **F** or double-click to switch full screen on or off. The Board scales to fit any screen size or shape.
 3. Run everything from the Host Console. The Board updates instantly.
 
 > Both windows must be in the **same browser on the same computer**. They sync with your browser's local storage, so no server or internet connection is needed during play.
@@ -54,7 +54,7 @@ Progress is saved automatically, so you won't lose the game if you refresh. Use 
 | `[` / `]` | Award bank to left / right team |
 | `→` or `N` / `←` | Next / previous round |
 | `Q` | Show / hide the question on the board |
-| `F` | Full screen (Board) |
+| `F` / double-click | Full screen on/off (Board). The Host Console has a ⛶ Full screen button |
 
 ## Christmas theme
 

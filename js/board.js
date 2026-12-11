@@ -10,17 +10,37 @@
   $("gameTitle").textContent = D.title;
   $("gameSubtitle").textContent = D.subtitle || "";
 
-  // ----- start overlay / sound unlock -----
+  // ----- scale the fixed 1600x900 board to fit the window (see .board in style.css) -----
+  const STAGE_W = 1600, STAGE_H = 900;
+  function fitBoard() {
+    const fit = Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H);
+    document.documentElement.style.setProperty("--fit", String(fit));
+  }
+  window.addEventListener("resize", fitBoard);
+  document.addEventListener("fullscreenchange", fitBoard);
+  fitBoard();
+
+  // ----- full screen -----
+  function enterFullscreen() {
+    const el = document.documentElement;
+    if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  }
+  function toggleFullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen?.();
+    else enterFullscreen();
+  }
+
+  // ----- start overlay / sound unlock (the click also enters full screen) -----
   $("startBtn").addEventListener("click", () => {
     Sound.unlock();
+    enterFullscreen();
     $("startOverlay").classList.add("gone");
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "f" || e.key === "F") {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-      else document.exitFullscreen?.();
-    }
+    if ((e.key === "f" || e.key === "F") && !e.ctrlKey && !e.metaKey && !e.altKey) toggleFullscreen();
   });
+  // double-click anywhere on the board also toggles full screen
+  document.addEventListener("dblclick", toggleFullscreen);
   installShortcuts();
 
   // ----- answer grid (built once per round, then classes toggled so flips animate) -----

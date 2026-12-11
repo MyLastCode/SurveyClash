@@ -18,6 +18,16 @@
   });
   $("openBoard").addEventListener("click", () =>
     window.open("board.html", "survey-board", "width=1280,height=800"));
+  // full screen toggle for the host's own screen
+  const fsBtn = $("hostFullscreen");
+  const syncFsLabel = () => { fsBtn.textContent = document.fullscreenElement ? "⛶ Exit full screen" : "⛶ Full screen"; };
+  fsBtn.addEventListener("click", () => {
+    if (document.fullscreenElement) document.exitFullscreen?.();
+    else document.documentElement.requestFullscreen?.().catch(() => {});
+  });
+  document.addEventListener("fullscreenchange", syncFsLabel);
+  if (!document.documentElement.requestFullscreen) fsBtn.hidden = true;
+
   $("resetGame").addEventListener("click", () => {
     if (confirm("Reset the whole game? Scores and progress will be cleared.")) Game.resetGame();
   });

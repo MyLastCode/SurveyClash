@@ -53,6 +53,7 @@ docs/                   README screenshots
 - **Scoring:** each revealed answer is marked `"scored"` (counts toward the bank) or `"shown"` (revealed after the bank was awarded, so it adds nothing). The bank = the sum of scored points × the round's multiplier. When the bank is awarded, its value is frozen in `awardedPoints`, and **Undo** reverses it.
 - **Sounds** are generated with the Web Audio API, so there are no audio files and no copyrighted audio. Browsers need one click on the board before sound can play.
 - **Theme** is turned on with `theme: "christmas"` in `questions.js`, or `?theme=classic` / `?theme=christmas` in the URL. All theme CSS is scoped under `.theme-christmas`, so the classic look is untouched.
+- **Board scaling:** the board is laid out on a fixed 1600×900 stage (sizes in px in the BOARD section of `css/style.css`). `fitBoard()` in `js/board.js` scales it with `--fit` to fit the window, keeping its proportions. The background scene, strike X and confetti still fill the whole window. When adding board styles, use px at the 1600×900 size, not vw/vh.
 - **Blur levels** (CSS `filter`) in `css/theme-christmas.css`: far layer 11px, near layer (snowmen, trees, gifts) 6px, snow 1.2px, lights 0.9px. Panels use `backdrop-filter: blur(14px)` for the frosted-glass look.
 - **Original branding:** the game is called "Survey Showdown" and has its own design. Don't copy the TV show's name, logo or look.
 

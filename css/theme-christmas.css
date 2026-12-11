@@ -17,8 +17,8 @@
 
 /* ---------- background scene ---------- */
 .xmas-scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.theme-christmas .board,
 .theme-christmas .landing { position: relative; z-index: 1; }
+.theme-christmas .board { z-index: 1; } /* already absolutely positioned (scaled stage) */
 
 .xmas-far { position: absolute; inset: 0; filter: blur(11px); }
 .xmas-far .moon {
@@ -68,7 +68,7 @@
 @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 
 /* ---------- board: frosted glass so the blurred scene shows through ---------- */
-.theme-christmas .board { padding-top: 9vh; padding-left: 3.5vw; padding-right: 3.5vw; }
+.theme-christmas .board { padding-top: 81px; padding-left: 56px; padding-right: 56px; }
 .theme-christmas .team,
 .theme-christmas .bank,
 .theme-christmas .grid,
@@ -97,10 +97,10 @@
   background: repeating-linear-gradient(45deg, #e3263a 0 22px, #fff 22px 44px);
   box-shadow: 0 0 80px rgba(255, 207, 63, .3);
 }
-.theme-christmas .marquee h1 { background: #0e1640; text-shadow: 0 6px 0 #b3132b, 0 0 40px rgba(255,255,255,.3); padding: 3vh 4vw; }
+.theme-christmas .marquee h1 { background: #0e1640; text-shadow: 0 6px 0 #b3132b, 0 0 40px rgba(255,255,255,.3); padding: 27px 64px; }
 .theme-christmas .subtitle {
-  display: block; font-family: var(--body); font-weight: 800; font-size: clamp(1rem, 2.4vw, 2rem);
-  letter-spacing: .3em; text-transform: uppercase; color: var(--accent-2); margin-top: 1vh; text-shadow: none;
+  display: block; font-family: var(--body); font-weight: 800; font-size: 32px;
+  letter-spacing: .3em; text-transform: uppercase; color: var(--accent-2); margin-top: 9px; text-shadow: none;
 }
 .theme-christmas .tagline {
   color: #fff; padding: .5em 1.2em; border-radius: 99px;
