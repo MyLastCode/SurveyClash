@@ -18,7 +18,8 @@ This is a survey-says party game for an office holiday event, in the same style 
 | Winner screen + confetti | ✅ Done |
 | Christmas theme (blurred winter scene, string lights, snow) | ✅ Done, blur increased at the user's request |
 | Figma mockup of the themed board | ✅ Done (link below) |
-| Pushed to GitHub / GitHub Pages | ❌ **Not yet.** This is the next step |
+| Pushed to GitHub / GitHub Pages | ✅ Live at https://mylastcode.github.io/SurveyClash/ (repo MyLastCode/SurveyClash). Full playthrough verified on the live site |
+| Favicon | ✅ `favicon.svg` + PNG fallbacks (`favicon-32.png`, `apple-touch-icon.png`) |
 | Real survey answers from coworkers | ❌ Questions and points are placeholders I made up |
 
 ## Run it locally
