@@ -72,10 +72,24 @@
       return q;
     };
 
-    // Main rounds for every game first, so they never repeat.
-    const rounds = GAMES.map((_, g) => mults.map((m) => ({ ...take(main, g), multiplier: m })));
-    // Lightning Rounds: the lightning-only questions first, then any main-pool questions left over.
-    const leftovers = main.filter((q) => !usedAll.has(keyOf(q)));
+    // Main rounds for every game first, so they never repeat. Each game first takes its
+    // quota from each group (perGame), then fills the rest with ungrouped questions, and
+    // the order is shuffled so a group question can land in any round.
+    const perGame = RAW.perGame || {};
+    const ungrouped = main.filter((q) => !q.group);
+    const rounds = GAMES.map((_, g) => {
+      const picks = [];
+      Object.keys(perGame).forEach((grp) => {
+        const list = main.filter((q) => q.group === grp);
+        for (let k = 0; k < perGame[grp] && picks.length < mults.length; k++) picks.push(take(list, g));
+      });
+      while (picks.length < mults.length) picks.push(take(ungrouped, g));
+      return seededShuffle(picks, seed + ":order:" + GAMES[g].id)
+        .map((q, i) => ({ ...q, multiplier: mults[i] }));
+    });
+    // Lightning Rounds: the lightning-only questions first, then any ungrouped main-pool
+    // questions left over.
+    const leftovers = ungrouped.filter((q) => !usedAll.has(keyOf(q)));
     const lightList = lightOnly.concat(leftovers);
     const lightning = GAMES.map((_, g) => Array.from({ length: nLightning }, () => take(lightList, g)));
 

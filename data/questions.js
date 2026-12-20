@@ -38,6 +38,10 @@
  *  - lightningPool (optional): Fast Money questions, only for Lightning Rounds.
  *                 Any spots they don't fill use main-pool questions no game is using.
  *
+ *  - group (optional, on a pool question) + perGame: e.g. tag the store questions
+ *                 group: "walmart" and set perGame: { walmart: 1 } so every game
+ *                 gets exactly one of them, in a random round.
+ *
  *  - id (optional, on any question): give two questions the same id when they're
  *                 basically the same question. Only one of them will be used.
  *
@@ -60,6 +64,10 @@ window.GAME_DATA = {
   ],
 
   multipliers: [1, 2, 3],
+
+  // How many main-round questions each game gets from a group (questions tagged with `group`).
+  // Grouped questions are only used this way, never to fill other spots.
+  perGame: { walmart: 1 },
 
   lightning: {
     target: 200,
@@ -222,6 +230,7 @@ window.GAME_DATA = {
     // ---- Walmart specific ----
     // ⚠ PLACEHOLDER POINTS: these came without survey numbers. Replace them with real counts.
     { // points: placeholder
+      group: "walmart",
       question: "Name something you never want to say to Seanna.",
       answers: [
         { text: "This driver said they are missing an order", points: 60 },
@@ -229,6 +238,7 @@ window.GAME_DATA = {
       ],
     },
     { // points: placeholder
+      group: "walmart",
       question: "How many cars would be checked in on the screen before a TL takes out an order?",
       answers: [
         { text: "6", points: 40 },
@@ -238,6 +248,7 @@ window.GAME_DATA = {
       ],
     },
     { // points: placeholder
+      group: "walmart",
       question: "If you can't find Seth in the backroom, where could he be?",
       answers: [
         { text: "The bathroom", points: 40 },
@@ -247,6 +258,7 @@ window.GAME_DATA = {
       ],
     },
     { // points: placeholder
+      group: "walmart",
       question: "Biggest pet peeve if you're picking?",
       answers: [
         { text: "Customers", points: 40 },
@@ -256,6 +268,7 @@ window.GAME_DATA = {
       ],
     },
     { // points: placeholder
+      group: "walmart",
       question: "Name something you hate to see when taking an order out.",
       answers: [
         { text: "A completely full or messy trunk", points: 50 },
