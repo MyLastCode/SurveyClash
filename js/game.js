@@ -53,33 +53,33 @@
     const L = RAW.lightning || {};
     const nLightning = typeof L.questions === "number" ? L.questions : 5;
     const seed = RAW.seed || "survey";
+    // Questions that share an `id` count as the same question (e.g. two versions of one survey).
+    const keyOf = (q) => q.id || q.question;
     const main = seededShuffle(RAW.pool || [], seed);
-    const separate = RAW.lightningPool && RAW.lightningPool.length;
-    const light = separate ? seededShuffle(RAW.lightningPool, seed + ":lightning") : main;
+    const lightOnly = seededShuffle(RAW.lightningPool || [], seed + ":lightning");
+    const usedAll = new Set();          // keys used by any game
+    const used = GAMES.map(() => new Set()); // keys used by each game
     let reused = false;
-    // Next unused question from `list`. Once the pool runs out it starts over, but still
-    // skips anything this game already has, so one game never shows a question twice.
-    const take = (list, cursor, inGame) => {
+
+    // First unused question in `list`; if every one is used somewhere, the first one this
+    // game doesn't have yet (a repeat between games); last resort, anything.
+    const take = (list, g) => {
       if (!list.length) return { question: "(add questions to the pool in data/questions.js)", answers: [] };
-      for (let tries = 0; tries < list.length; tries++) {
-        const idx = cursor.i++;
-        if (idx >= list.length) reused = true;
-        const q = list[idx % list.length];
-        if (!inGame.has(q)) { inGame.add(q); return q; }
-      }
-      reused = true;
-      return list[cursor.i++ % list.length];
+      let q = list.find((x) => !usedAll.has(keyOf(x)));
+      if (!q) { reused = true; q = list.find((x) => !used[g].has(keyOf(x))) || list[0]; }
+      usedAll.add(keyOf(q));
+      used[g].add(keyOf(q));
+      return q;
     };
-    const used = GAMES.map(() => new Set());
-    const mainCur = { i: 0 };
-    // Rounds for every game first, then the Lightning Rounds, so the main rounds
-    // never repeat even when the pool is a little short.
-    const rounds = GAMES.map((_, g) => mults.map((m) => ({ ...take(main, mainCur, used[g]), multiplier: m })));
-    const lightCur = separate ? { i: 0 } : mainCur;
-    const lightning = GAMES.map((_, g) => Array.from({ length: nLightning }, () => take(light, lightCur, used[g])));
-    const needed = separate
-      ? { pool: GAMES.length * mults.length, lightningPool: GAMES.length * nLightning }
-      : { pool: GAMES.length * (mults.length + nLightning) };
+
+    // Main rounds for every game first, so they never repeat.
+    const rounds = GAMES.map((_, g) => mults.map((m) => ({ ...take(main, g), multiplier: m })));
+    // Lightning Rounds: the lightning-only questions first, then any main-pool questions left over.
+    const leftovers = main.filter((q) => !usedAll.has(keyOf(q)));
+    const lightList = lightOnly.concat(leftovers);
+    const lightning = GAMES.map((_, g) => Array.from({ length: nLightning }, () => take(lightList, g)));
+
+    const needed = { pool: GAMES.length * mults.length, total: GAMES.length * (mults.length + nLightning) };
     return { rounds, lightning, reused, needed };
   }
   const DEAL = deal();

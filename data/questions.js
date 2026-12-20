@@ -30,17 +30,19 @@
  *                 Change the seed (any word) to deal a different set.
  *                 Keep it the same on every computer you use on game day.
  *
- *  - pool:        ALL the survey questions. Each question has:
+ *  - pool:        The main-round survey questions. Each question has:
  *        question    The survey question the host reads.
  *        answers     Up to 8 answers, ordered from most to least popular.
  *                    `points` = how many people (out of ~100) gave that answer.
  *
- *  - lightningPool (optional): questions only for Lightning Rounds. If you
- *                 leave it out, Lightning Round questions come from `pool` too.
+ *  - lightningPool (optional): Fast Money questions, only for Lightning Rounds.
+ *                 Any spots they don't fill use main-pool questions no game is using.
+ *
+ *  - id (optional, on any question): give two questions the same id when they're
+ *                 basically the same question. Only one of them will be used.
  *
  *  How many questions you need, with no repeats (3 games, 3 rounds, 5 lightning):
- *     one shared pool:            3 × (3 + 5) = 24 questions in `pool`
- *     with a lightningPool:       9 in `pool` and 15 in `lightningPool`
+ *     24 in total across `pool` and `lightningPool`, with at least 9 in `pool`.
  *  If there aren't enough, questions are reused and the Host Console warns you.
  *
  *  After editing, refresh the pages. If you change the questions mid-game,
@@ -82,6 +84,7 @@ window.GAME_DATA = {
       ],
     },
     {
+      id: "wake-at-2am", // same survey as the 2am Fast Money question: never both used
       question: "Name a reason a person might wake up at 2:00 in the morning.",
       answers: [
         { text: "Nature's call", points: 44 },
@@ -262,7 +265,154 @@ window.GAME_DATA = {
     },
   ],
 
-  // Questions only for Lightning Rounds (same format as `pool`). 15 needed for no repeats.
-  // Until these are added, the Lightning Rounds use questions from `pool`.
-  // lightningPool: [ ... ],
+  // Fast Money: questions only for Lightning Rounds (same format as `pool`). 15 are needed
+  // for 3 games; any missing spots are filled with main-pool questions no game is using.
+  lightningPool: [
+    {
+      question: "Name something you might forget to pack on a vacation.",
+      answers: [
+        { text: "Toothbrush / toothpaste", points: 38 },
+        { text: "Phone charger", points: 25 },
+        { text: "Underwear / socks", points: 16 },
+        { text: "Medications", points: 12 },
+        { text: "Hairbrush / comb", points: 9 },
+      ],
+    },
+    {
+      question: "Name something you find in almost every junk drawer.",
+      answers: [
+        { text: "Batteries", points: 33 },
+        { text: "Pens / pencils", points: 27 },
+        { text: "Rubber bands", points: 18 },
+        { text: "Scissors", points: 12 },
+        { text: "Tape", points: 10 },
+      ],
+    },
+    {
+      question: "Name a fruit you have to peel before eating.",
+      answers: [
+        { text: "Banana", points: 48 },
+        { text: "Orange", points: 32 },
+        { text: "Pineapple", points: 9 },
+        { text: "Kiwi", points: 6 },
+        { text: "Mango", points: 5 },
+      ],
+    },
+    {
+      id: "wake-at-2am", // same survey as the 2:00 AM question in `pool`: never both used
+      question: "Name a reason someone might wake up at 2am.",
+      answers: [
+        { text: "Bathroom", points: 24 },
+        { text: "Baby crying", points: 19 },
+        { text: "Bad dream", points: 16 },
+        { text: "Heard a noise", points: 13 },
+        { text: "Hot / cold", points: 12 },
+        { text: "Hungry or thirsty", points: 6 },
+        { text: "Work", points: 4 },
+      ],
+    },
+    {
+      question: "Name something you haven't done since high school gym class.",
+      answers: [
+        { text: "Run a mile", points: 25 },
+        { text: "Dodgeball", points: 23 },
+        { text: "Push-ups", points: 21 },
+        { text: "Sit-ups / crunches", points: 9 },
+        { text: "Lifting weights", points: 6 },
+        { text: "Swim laps", points: 5 },
+      ],
+    },
+    {
+      question: "Name a vegetable kids refuse to eat.",
+      answers: [
+        { text: "Broccoli", points: 36 },
+        { text: "Brussels sprouts", points: 24 },
+        { text: "Spinach", points: 14 },
+        { text: "Peas", points: 12 },
+        { text: "Cauliflower", points: 8 },
+      ],
+    },
+    {
+      question: "Name something people pretend they know how to do.",
+      answers: [
+        { text: "Dance", points: 28 },
+        { text: "Cook", points: 24 },
+        { text: "Fix things", points: 20 },
+        { text: "Speak another language", points: 16 },
+        { text: "Play golf", points: 8 },
+      ],
+    },
+    {
+      question: "Name something people talk to even though it can't answer.",
+      answers: [
+        { text: "Their pet", points: 36 },
+        { text: "Plants", points: 22 },
+        { text: "The TV", points: 18 },
+        { text: "Their car", points: 14 },
+        { text: "Themselves", points: 8 },
+      ],
+    },
+    {
+      question: "Name a drink people have with breakfast.",
+      answers: [
+        { text: "Coffee", points: 44 },
+        { text: "Orange juice", points: 28 },
+        { text: "Milk", points: 14 },
+        { text: "Tea", points: 10 },
+        { text: "Water", points: 4 },
+      ],
+    },
+    {
+      question: "Name a kitchen utensil.",
+      answers: [
+        { text: "Spoon", points: 30 },
+        { text: "Spatula", points: 26 },
+        { text: "Fork", points: 20 },
+        { text: "Whisk", points: 14 },
+        { text: "Ladle", points: 8 },
+      ],
+    },
+    {
+      question: "Name something you find at a playground.",
+      answers: [
+        { text: "Slide", points: 36 },
+        { text: "Swings", points: 30 },
+        { text: "Monkey bars", points: 14 },
+        { text: "Sandbox", points: 8 },
+        { text: "Seesaw", points: 6 },
+      ],
+    },
+    {
+      question: "Name something people do when they get a haircut they hate.",
+      answers: [
+        { text: "Wear a hat", points: 34 },
+        { text: "Cry", points: 20 },
+        { text: "Complain to the stylist", points: 16 },
+        { text: "Wait for it to grow out", points: 12 },
+        { text: "Shave it all off", points: 8 },
+        { text: "Hide from friends", points: 5 },
+      ],
+    },
+    {
+      question: "Name a food that's crunchy.",
+      answers: [
+        { text: "Chips", points: 32 },
+        { text: "Carrots", points: 20 },
+        { text: "Apples", points: 16 },
+        { text: "Celery", points: 12 },
+        { text: "Crackers", points: 10 },
+        { text: "Popcorn", points: 6 },
+      ],
+    },
+    {
+      question: "Name a chore most people hate.",
+      answers: [
+        { text: "Dishes", points: 32 },
+        { text: "Laundry", points: 24 },
+        { text: "Cleaning the bathroom", points: 18 },
+        { text: "Vacuuming", points: 12 },
+        { text: "Taking out the trash", points: 8 },
+      ],
+    },
+  ],
 };

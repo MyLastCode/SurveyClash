@@ -92,7 +92,9 @@ pool: [
 ```
 
 - The pool is shuffled with `seed` and dealt out: each game takes the next unused questions. Change `seed` to deal a different set, and keep it the same on every computer on game day.
-- For no repeats, you need **24** questions (3 games × (3 rounds + 5 lightning)). Or put lightning-only questions in an optional `lightningPool`: then you need 9 in `pool` and 15 in `lightningPool`.
+- Put Fast Money (Lightning Round) questions in `lightningPool`. Any Lightning spots they don't fill use main-pool questions no game is using.
+- For no repeats, you need **24** questions in total (3 games × (3 rounds + 5 lightning)), with at least 9 in `pool`.
+- Give two questions the same `id` if they're basically the same survey, and only one of them will be used.
 - If there aren't enough, questions are reused between games (never inside one game) and the Host Console shows a warning.
 - `multipliers: [1, 2, 3]` sets the point multiplier for each round, and the number of rounds.
 - `games` sets each game's name and starting team names.

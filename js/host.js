@@ -14,10 +14,9 @@
   // ----- question pool warning -----
   if (D.pool.reused) {
     const n = D.pool.needed, h = D.pool.have;
-    const parts = [`<code>pool</code> has ${h.pool} of ${n.pool}`];
-    if (n.lightningPool) parts.push(`<code>lightningPool</code> has ${h.lightningPool} of ${n.lightningPool}`);
-    $("poolWarning").innerHTML = `⚠ Not enough questions for every game to be different (${parts.join(", ")} needed), ` +
-      `so some questions repeat between games. Add more in <code>data/questions.js</code>.`;
+    $("poolWarning").innerHTML = `⚠ Not enough questions for every game to be different: you have ${h.pool + h.lightningPool} ` +
+      `(${h.pool} in <code>pool</code>, ${h.lightningPool} in <code>lightningPool</code>) and ${n.total} are needed, with at least ` +
+      `${n.pool} in <code>pool</code>. Some questions repeat between games. Add more in <code>data/questions.js</code>.`;
     $("poolWarning").hidden = false;
   }
 
