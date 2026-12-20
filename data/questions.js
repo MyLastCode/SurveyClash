@@ -228,8 +228,8 @@ window.GAME_DATA = {
     },
 
     // ---- Walmart specific ----
-    // ⚠ PLACEHOLDER POINTS: these came without survey numbers. Replace them with real counts.
-    { // points: placeholder
+    // These came without survey numbers, so they use set points (40/30/20/10 etc.) on purpose.
+    { // set points, no survey counts
       group: "walmart",
       question: "Name something you never want to say to Seanna.",
       answers: [
@@ -237,7 +237,7 @@ window.GAME_DATA = {
         { text: "I've got to leave early today", points: 40 },
       ],
     },
-    { // points: placeholder
+    { // set points, no survey counts
       group: "walmart",
       question: "How many cars would be checked in on the screen before a TL takes out an order?",
       answers: [
@@ -247,7 +247,7 @@ window.GAME_DATA = {
         { text: "8", points: 10 },
       ],
     },
-    { // points: placeholder
+    { // set points, no survey counts
       group: "walmart",
       question: "If you can't find Seth in the backroom, where could he be?",
       answers: [
@@ -257,7 +257,7 @@ window.GAME_DATA = {
         { text: "McDonald's", points: 10 },
       ],
     },
-    { // points: placeholder
+    { // set points, no survey counts
       group: "walmart",
       question: "Biggest pet peeve if you're picking?",
       answers: [
@@ -267,7 +267,7 @@ window.GAME_DATA = {
         { text: "Spills", points: 10 },
       ],
     },
-    { // points: placeholder
+    { // set points, no survey counts
       group: "walmart",
       question: "Name something you hate to see when taking an order out.",
       answers: [

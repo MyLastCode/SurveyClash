@@ -23,7 +23,7 @@ This is a survey-says party game for an office holiday event, in the same style 
 | Multiple games (Game 1, Game 2, Final), each with its own state | ✅ `?game=<id>`; separate localStorage key and BroadcastChannel per game |
 | Question pool dealt across games with no repeats | ✅ Seeded shuffle in `deal()` in `js/game.js` |
 | 3 rounds + Lightning Round per game | ✅ Set by `multipliers` in `questions.js` |
-| Real survey answers from coworkers | ✅ 18 main-round questions + 14 Fast Money questions. ⚠ The 5 Walmart-specific questions still have placeholder points |
+| Real survey answers from coworkers | ✅ 18 main-round questions + 14 Fast Money questions. The 5 Walmart-specific questions use set points (no survey counts), as the user chose |
 
 ## Run it locally
 
