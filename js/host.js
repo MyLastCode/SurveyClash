@@ -5,8 +5,35 @@
   const D = Game.DATA;
   const $ = (id) => document.getElementById(id);
 
-  document.title = D.title + " — Host";
+  const gameLabel = D.gameName ? " · " + D.gameName : "";
+  document.title = D.title + gameLabel + " — Host";
   $("hostTitle").textContent = D.title;
+  $("hostGame").textContent = D.gameName;
+  $("hostGame").hidden = !D.gameName;
+
+  // ----- question pool warning -----
+  if (D.pool.reused) {
+    const n = D.pool.needed, h = D.pool.have;
+    const parts = [`<code>pool</code> has ${h.pool} of ${n.pool}`];
+    if (n.lightningPool) parts.push(`<code>lightningPool</code> has ${h.lightningPool} of ${n.lightningPool}`);
+    $("poolWarning").innerHTML = `⚠ Not enough questions for every game to be different (${parts.join(", ")} needed), ` +
+      `so some questions repeat between games. Add more in <code>data/questions.js</code>.`;
+    $("poolWarning").hidden = false;
+  }
+
+  // ----- final game: copy in the winners of the other games -----
+  if (D.game.final) {
+    $("finalPull").hidden = false;
+    $("pullWinners").addEventListener("click", () => {
+      const names = Game.winnersFromOtherGames();
+      if (names.some(Boolean)) {
+        Game.setTeamNames(names);
+        $("pullHint").textContent = names.map((n, i) => n || `(no winner yet for team ${i + 1})`).join(" vs ");
+      } else {
+        $("pullHint").textContent = "No finished games found in this browser. Type the winners' names above.";
+      }
+    });
+  }
   installShortcuts();
 
   // ----- top bar -----
@@ -17,7 +44,7 @@
     else Game.setPhase(p);
   });
   $("openBoard").addEventListener("click", () =>
-    window.open("board.html", "survey-board", "width=1280,height=800"));
+    window.open("board.html?game=" + encodeURIComponent(D.game.id), "survey-board-" + D.game.id, "width=1280,height=800"));
   // full screen toggle for the host's own screen
   const fsBtn = $("hostFullscreen");
   const syncFsLabel = () => { fsBtn.textContent = document.fullscreenElement ? "⛶ Exit full screen" : "⛶ Full screen"; };

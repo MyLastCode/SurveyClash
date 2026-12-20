@@ -18,20 +18,14 @@
       <h1 id="title">Survey Showdown</h1>
       <p>A survey-says party game for the office. Two teams try to guess the most popular answers to survey questions.</p>
 
-      <div class="choices">
-        <a class="choice" href="board.html" target="survey-board">
-          <b>📺 Game Board</b>
-          <span>Put this on the projector or TV. Press <kbd>F</kbd> for full screen.</span>
-        </a>
-        <a class="choice" href="host.html" target="survey-host">
-          <b>🎤 Host Console</b>
-          <span>Keep this on your own laptop screen. It shows every answer and runs the game.</span>
-        </a>
-      </div>
+      <div class="game-list" id="gameList"></div>
 
       <div class="steps">
-        <b>Setup:</b> open both pages <em>in the same browser</em> on the same computer. Drag the Board window
-        to the projector (or use "Extend display"), then run everything from the Host Console. The two pages stay in sync.
+        <b>Setup:</b> each game has its own <b>Host Console</b> and <b>Board</b>. For each game, open both pages
+        <em>in the same browser</em> on the same computer, drag the Board window to that game's projector, and run
+        everything from its Host Console. Games don't affect each other, so Game 1 and Game 2 can run at the same time,
+        on two computers or side by side on one. Every game gets different questions from the pool, and each one is
+        3 rounds followed by the Lightning Round. The two winners then meet in the final.
         Only one screen? Open just the Board and use the keyboard shortcuts listed in the Host Console.
       </div>
     </div>
@@ -39,8 +33,20 @@
   <script src="data/questions.js"></script>
   <script src="js/theme-christmas.js"></script>
   <script>
-    document.getElementById("title").textContent = window.GAME_DATA.title;
-    document.title = window.GAME_DATA.title;
+    const D = window.GAME_DATA;
+    document.getElementById("title").textContent = D.title;
+    document.title = D.title;
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    document.getElementById("gameList").innerHTML = (D.games || []).map((g) => {
+      const q = "?game=" + encodeURIComponent(g.id);
+      return `<div class="game-row ${g.final ? "final" : ""}">
+        <h2>${g.final ? "🏆 " : ""}${esc(g.name)}</h2>
+        <span class="teams">${(g.teams || []).map(esc).join(" vs ")}</span>
+        <a href="host.html${q}" target="survey-host-${esc(g.id)}">🎤 Host Console</a>
+        <a href="board.html${q}" target="survey-board-${esc(g.id)}">📺 Board</a>
+      </div>`;
+    }).join("");
   </script>
 </body>
 </html>

@@ -212,6 +212,18 @@ body[data-phase="lightning"] .scorebar { display: none; }
 }
 .host-brand { font-weight: 800; font-size: 1.1rem; }
 .host-brand em { color: var(--muted); font-style: normal; font-weight: 500; margin-left: .4rem; }
+.host-brand .game-chip { background: var(--accent); color: #1a1030; border-radius: 999px; padding: .15rem .65rem; margin-left: .4rem; font-size: .95rem; }
+.host-brand .all-games { color: var(--muted); font-size: .85rem; font-weight: 500; margin-left: .8rem; }
+.pool-warning { margin: .75rem 1rem 0; padding: .7rem 1rem; border-radius: 10px; background: #5a2a10; border: 1px solid #ff9a3f; color: #ffe2c4; line-height: 1.4; }
+.final-pull { margin-top: .8rem; display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+.final-pull .hint { font-size: .9rem; }
+.landing .game-list { display: grid; gap: 1rem; margin-top: 2rem; }
+.landing .game-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center; padding: 1rem 1.25rem; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+.landing .game-row h2 { margin: 0; min-width: 7rem; font-size: 1.4rem; }
+.landing .game-row .teams { color: var(--muted); flex: 1; min-width: 12rem; }
+.landing .game-row a { padding: .55rem 1rem; border-radius: 10px; background: rgba(255,255,255,.08); color: inherit; text-decoration: none; font-weight: 700; border: 1px solid rgba(255,255,255,.18); }
+.landing .game-row a:hover { border-color: var(--accent); }
+.landing .game-row.final { border-color: var(--accent); }
 .phase-tabs { display: flex; gap: .3rem; margin: 0 auto; }
 .phase-tabs button.active { background: var(--accent-2); color: #08202a; border-color: var(--accent-2); font-weight: 800; }
 .host-actions { display: flex; gap: .6rem; align-items: center; }

@@ -11,7 +11,8 @@
 </head>
 <body class="host-page">
   <header class="host-top">
-    <div class="host-brand"><span id="hostTitle"></span> <em>Host Console</em></div>
+    <div class="host-brand"><span id="hostTitle"></span> <b class="game-chip" id="hostGame"></b> <em>Host Console</em>
+      <a class="all-games" href="index.html">All games</a></div>
     <nav class="phase-tabs" id="phaseTabs">
       <button data-phase="title">Title</button>
       <button data-phase="round">Rounds</button>
@@ -26,11 +27,17 @@
     </div>
   </header>
 
+  <div class="pool-warning" id="poolWarning" hidden></div>
+
   <main class="host-main">
     <!-- TEAMS -->
     <section class="panel teams-panel">
       <h2>Teams</h2>
       <div class="host-teams" id="hostTeams"></div>
+      <div class="final-pull" id="finalPull" hidden>
+        <button id="pullWinners">⬇ Use the winners of the other games</button>
+        <span class="hint" id="pullHint">Works when the other games were run in this browser. Otherwise type the names above.</span>
+      </div>
     </section>
 
     <!-- ROUND CONTROLS -->

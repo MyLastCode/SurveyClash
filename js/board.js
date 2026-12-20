@@ -5,10 +5,11 @@
   const D = Game.DATA;
   const $ = (id) => document.getElementById(id);
 
-  document.title = D.title + " — Board";
-  $("startTitle").textContent = D.title;
+  document.title = D.title + (D.gameName ? " · " + D.gameName : "") + " — Board";
+  $("startTitle").textContent = D.title + (D.gameName ? " · " + D.gameName : "");
   $("gameTitle").textContent = D.title;
-  $("gameSubtitle").textContent = D.subtitle || "";
+  $("lightningLabel").textContent = "⚡ Lightning Round" + (D.gameName ? " · " + D.gameName : "");
+  $("gameSubtitle").textContent = [D.subtitle, D.gameName].filter(Boolean).join(" · ");
 
   // ----- scale the fixed 1600x900 board to fit the window (see .board in style.css) -----
   const STAGE_W = 1600, STAGE_H = 900;
@@ -84,7 +85,7 @@
   function renderRound(s) {
     const q = Game.currentRound(s);
     buildGrid(s);
-    $("roundLabel").textContent = `Round ${s.round + 1} of ${D.rounds.length}`;
+    $("roundLabel").textContent = (D.gameName ? D.gameName + " · " : "") + `Round ${s.round + 1} of ${D.rounds.length}`;
     $("question").textContent = q ? q.question : "";
     $("question").classList.toggle("hidden-q", !s.showQuestion);
     document.querySelectorAll("#grid .tile").forEach((tile) => {
@@ -120,6 +121,10 @@
     const [a, b] = s.teams;
     const winner = a.score === b.score ? "It's a tie!" : (a.score > b.score ? a.name : b.name);
     $("finalWinner").textContent = winner;
+    // Qualifying games send their winner on to the final
+    const finalGame = D.games.find((g) => g.final);
+    $("finalKicker").textContent = D.game.final || !finalGame || a.score === b.score
+      ? "And the winner is…" : `Heading to the ${finalGame.name || "final"}…`;
     $("finalScores").innerHTML = s.teams
       .map((t) => `<div><span>${esc(t.name)}</span><strong>${t.score}</strong></div>`).join("");
   }

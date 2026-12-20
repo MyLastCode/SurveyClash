@@ -13,27 +13,36 @@ It's a static website (plain HTML/CSS/JS, no build step), so it runs straight fr
 index.html          Landing page: links to the Board and the Host Console
 board.html          What the audience sees (projector / TV)
 host.html           Host-only controls with every answer visible
-data/questions.js   ← EDIT THIS: title, team names, rounds, lightning round
+data/questions.js   ← EDIT THIS: title, games and teams, question pool, lightning settings
 js/game.js          Game engine: state, syncing between windows, sounds, shortcuts
 js/board.js         Board rendering and animations
 js/host.js          Host Console controls
 css/style.css       All styling (colors are in :root at the top)
 ```
 
-## How the game flows
+## How the event flows
+
+There are three games, listed on the landing page: **Game 1**, **Game 2** and the **Final**.
+Each game has its own Host Console and Board (`host.html?game=1`, `board.html?game=2`, `?game=final`) and its own scores and saved progress,
+so Game 1 and Game 2 can run **at the same time**, on two computers or side by side on one. The two winners then play the Final.
+The Final's Host Console has a **Use the winners of the other games** button that fills in their team names (when those games ran in the same browser).
+
+Every game takes different questions from the shared **question pool**, so no question shows up twice.
+
+## How each game flows
 
 1. **Title screen**: teams are introduced.
-2. **Survey rounds** (5 by default, with double and triple points in rounds 4 and 5):
+2. **3 survey rounds** (normal, double and triple points by default):
    - **Face-off:** one player from each team buzzes in. The higher answer wins, and that team chooses to play or pass.
    - **Play:** the team in control guesses until they clear the board or get **3 strikes**.
    - **Steal:** after 3 strikes, the other team gets one guess. If it's right, they take the bank.
    - Award the bank, reveal the leftover answers, and move on to the next round.
 3. **Lightning Round**: two players from the winning team each answer 5 quick questions against the clock (20s / 25s). Player 1's answers are hidden while Player 2 plays. Reach **200** points combined to win.
-4. **Winner screen** with confetti.
+4. **Winner screen** with confetti. In Game 1 and Game 2 it says the winner is heading to the Final.
 
 ## Running it on game day
 
-1. Open the site, then open **Host Console** on your laptop and click **Open Board ↗**.
+1. Open the site, pick a game, open its **Host Console** on your laptop and click **Open Board ↗**. Do the same for the other game on its own computer (or in another pair of windows).
 2. Drag the Board window onto the projector screen, then click **Click to start**. That turns on sound and switches the Board to full screen. Press **F** or double-click to switch full screen on or off. The Board scales to fit any screen size or shape.
 3. Run everything from the Host Console. The Board updates instantly.
 
@@ -67,18 +76,26 @@ frosted-glass panels, twinkling string lights across the top and falling snow.
 
 ## Customizing questions
 
-Edit `data/questions.js`. Each round looks like this:
+Edit `data/questions.js`. Put every survey question in `pool`:
 
 ```js
-{
-  question: "Name something people do during a boring meeting.",
-  multiplier: 1,            // 2 = double, 3 = triple
-  answers: [                // up to 8, most popular first
-    { text: "Check their phone", points: 32 },
-    { text: "Doodle", points: 20 },
-  ],
-},
+pool: [
+  {
+    question: "Name something people do during a boring meeting.",
+    answers: [                // up to 8, most popular first
+      { text: "Check their phone", points: 32 },
+      { text: "Doodle", points: 20 },
+    ],
+  },
+  // ...
+],
 ```
+
+- The pool is shuffled with `seed` and dealt out: each game takes the next unused questions. Change `seed` to deal a different set, and keep it the same on every computer on game day.
+- For no repeats, you need **24** questions (3 games × (3 rounds + 5 lightning)). Or put lightning-only questions in an optional `lightningPool`: then you need 9 in `pool` and 15 in `lightningPool`.
+- If there aren't enough, questions are reused between games (never inside one game) and the Host Console shows a warning.
+- `multipliers: [1, 2, 3]` sets the point multiplier for each round, and the number of rounds.
+- `games` sets each game's name and starting team names.
 
 **Tip:** send your coworkers a quick anonymous survey (Google Forms or Microsoft Forms) a week before and use their real answers.
 

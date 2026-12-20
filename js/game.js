@@ -9,8 +9,7 @@
 (function () {
   "use strict";
 
-  const DATA = window.GAME_DATA;
-  const KEY = "survey-showdown-state-v1";
+  const RAW = window.GAME_DATA;
   const MAX_ANSWERS = 8;
 
   // ---------- helpers ----------
@@ -19,7 +18,94 @@
     for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0;
     return String(h);
   }
-  const DATA_SIG = hash(JSON.stringify(DATA));
+
+  // ---------- which game is this page running? (?game=<id>, see `games` in questions.js) ----------
+  const GAMES = (RAW.games && RAW.games.length ? RAW.games : [{ id: "1", name: "", teams: RAW.teams }])
+    .map((g) => ({ ...g, id: String(g.id) }));
+  const wanted = new URLSearchParams(location.search).get("game");
+  const GAME_INDEX = Math.max(0, GAMES.findIndex((g) => g.id === wanted));
+  const GAME = GAMES[GAME_INDEX];
+  const keyFor = (id) => "survey-showdown-state-v2-" + id;
+  const KEY = keyFor(GAME.id);
+
+  /*
+   * Deal the question pool out to the games: a seeded shuffle, then each game takes the
+   * next unused questions, so no two games share a question. The deal depends only on
+   * questions.js, so every computer running a game gets the same split.
+   */
+  function seededShuffle(list, seed) {
+    let a = Number(hash(String(seed))) >>> 0;
+    const rand = () => { // mulberry32
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const out = list.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+  function deal() {
+    const mults = RAW.multipliers && RAW.multipliers.length ? RAW.multipliers : [1, 2, 3];
+    const L = RAW.lightning || {};
+    const nLightning = typeof L.questions === "number" ? L.questions : 5;
+    const seed = RAW.seed || "survey";
+    const main = seededShuffle(RAW.pool || [], seed);
+    const separate = RAW.lightningPool && RAW.lightningPool.length;
+    const light = separate ? seededShuffle(RAW.lightningPool, seed + ":lightning") : main;
+    let reused = false;
+    // Next unused question from `list`. Once the pool runs out it starts over, but still
+    // skips anything this game already has, so one game never shows a question twice.
+    const take = (list, cursor, inGame) => {
+      if (!list.length) return { question: "(add questions to the pool in data/questions.js)", answers: [] };
+      for (let tries = 0; tries < list.length; tries++) {
+        const idx = cursor.i++;
+        if (idx >= list.length) reused = true;
+        const q = list[idx % list.length];
+        if (!inGame.has(q)) { inGame.add(q); return q; }
+      }
+      reused = true;
+      return list[cursor.i++ % list.length];
+    };
+    const used = GAMES.map(() => new Set());
+    const mainCur = { i: 0 };
+    // Rounds for every game first, then the Lightning Rounds, so the main rounds
+    // never repeat even when the pool is a little short.
+    const rounds = GAMES.map((_, g) => mults.map((m) => ({ ...take(main, mainCur, used[g]), multiplier: m })));
+    const lightCur = separate ? { i: 0 } : mainCur;
+    const lightning = GAMES.map((_, g) => Array.from({ length: nLightning }, () => take(light, lightCur, used[g])));
+    const needed = separate
+      ? { pool: GAMES.length * mults.length, lightningPool: GAMES.length * nLightning }
+      : { pool: GAMES.length * (mults.length + nLightning) };
+    return { rounds, lightning, reused, needed };
+  }
+  const DEAL = deal();
+
+  const DATA = {
+    title: RAW.title,
+    subtitle: RAW.subtitle,
+    theme: RAW.theme,
+    game: GAME,
+    games: GAMES,
+    gameName: GAME.name || "",
+    teams: GAME.teams || ["Team 1", "Team 2"],
+    rounds: DEAL.rounds[GAME_INDEX],
+    lightning: {
+      target: (RAW.lightning && RAW.lightning.target) || 200,
+      seconds: (RAW.lightning && RAW.lightning.seconds) || [20, 25],
+      questions: DEAL.lightning[GAME_INDEX],
+    },
+    pool: {
+      reused: DEAL.reused,
+      needed: DEAL.needed,
+      have: { pool: (RAW.pool || []).length, lightningPool: (RAW.lightningPool || []).length },
+    },
+  };
+  // Only this game's own content: editing another game's teams doesn't reset this one.
+  const DATA_SIG = hash(JSON.stringify([GAME.id, DATA.teams, DATA.rounds, DATA.lightning]));
   const clone = (o) => JSON.parse(JSON.stringify(o));
   const uid = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
 
@@ -66,7 +152,7 @@
 
   let state = load();
   const listeners = [];
-  const chan = "BroadcastChannel" in window ? new BroadcastChannel("survey-showdown") : null;
+  const chan = "BroadcastChannel" in window ? new BroadcastChannel("survey-showdown-" + GAME.id) : null;
 
   function emit() {
     listeners.forEach((fn) => fn(state));
@@ -219,6 +305,22 @@
     },
     resetLightning() { commit((s) => { s.lightning = freshLightning(); }); },
     celebrate() { commit(() => {}, { type: "win" }); },
+
+    /** Final game: the leading team from each other game, read from this browser's saved games. */
+    winnersFromOtherGames() {
+      return GAMES.filter((g) => g.id !== GAME.id).map((g) => {
+        try {
+          const s = JSON.parse(localStorage.getItem(keyFor(g.id)));
+          if (!s || !s.teams) return null;
+          const [a, b] = s.teams;
+          if (a.score === b.score) return null;
+          return (a.score > b.score ? a : b).name;
+        } catch (e) { return null; }
+      });
+    },
+    setTeamNames(names) {
+      commit((s) => { names.forEach((n, t) => { if (n && s.teams[t]) s.teams[t].name = n; }); });
+    },
 
     resetGame() { state = { ...defaultState(), updated: state.updated }; commit(() => {}); },
   };
