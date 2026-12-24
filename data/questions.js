@@ -111,30 +111,6 @@ window.GAME_DATA = {
       ],
     },
     {
-      question: "There is a dead body in the house. What do you do with it?",
-      answers: [
-        { text: "Bury it", points: 28 },
-        { text: "Hide it in the fridge", points: 18 },
-        { text: "Call cops anyway", points: 11 },
-        { text: "Leave it / don't touch", points: 10 },
-        { text: "Burn it", points: 7 },
-        { text: "Take to neighbor's", points: 7 },
-        { text: "Toss in lake", points: 5 },
-        { text: "Trash / dumpster", points: 5 },
-      ],
-    },
-    {
-      question: "Name something embarrassing that might happen on a first date.",
-      answers: [
-        { text: "Spill food / drink", points: 35 },
-        { text: "Bad breath", points: 25 },
-        { text: "Talk too much", points: 18 },
-        { text: "Wrong name", points: 12 },
-        { text: "Bathroom emergency", points: 7 },
-        { text: "Credit card declined", points: 3 },
-      ],
-    },
-    {
       question: "Name something that always happens at the worst time.",
       answers: [
         { text: "Phone rings", points: 32 },
@@ -146,17 +122,6 @@ window.GAME_DATA = {
       ],
     },
     {
-      question: "Name a phrase that's never good to hear.",
-      answers: [
-        { text: "We need to talk", points: 40 },
-        { text: "You're fired", points: 25 },
-        { text: "It's not you, it's me", points: 18 },
-        { text: "Oops", points: 10 },
-        { text: "Uh oh", points: 5 },
-        { text: "My bad", points: 2 },
-      ],
-    },
-    {
       question: "Name something people say they'll do but never do.",
       answers: [
         { text: "Diet", points: 35 },
@@ -165,17 +130,6 @@ window.GAME_DATA = {
         { text: "Call back", points: 10 },
         { text: "Read more", points: 6 },
         { text: "Save money", points: 3 },
-      ],
-    },
-    {
-      question: "Name something that always takes longer than expected.",
-      answers: [
-        { text: "DMV", points: 35 },
-        { text: "Doctor's office", points: 28 },
-        { text: "Cooking", points: 18 },
-        { text: "Traffic", points: 10 },
-        { text: "\"Quick\" errand", points: 6 },
-        { text: "5 more minutes", points: 3 },
       ],
     },
     {

@@ -23,7 +23,7 @@ This is a survey-says party game for an office holiday event, in the same style 
 | Multiple games (Game 1, Game 2, Final), each with its own state | ✅ `?game=<id>`; separate localStorage key and BroadcastChannel per game |
 | Question pool dealt across games with no repeats | ✅ Seeded shuffle in `deal()` in `js/game.js` |
 | 3 rounds + Lightning Round per game | ✅ Set by `multipliers` in `questions.js` |
-| Real survey answers from coworkers | ✅ 13 general main-round questions + 14 Fast Money questions (Walmart questions removed; an updated set is coming) |
+| Real survey answers from coworkers | ✅ 9 general main-round questions (exactly enough) + 14 Fast Money questions. ⚠ Lightning Rounds are 2 questions short, so the Final repeats 2 |
 
 ## Run it locally
 
