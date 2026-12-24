@@ -88,7 +88,6 @@ window.GAME_DATA = {
       ],
     },
     {
-      id: "wake-at-2am", // same survey as the 2am Fast Money question: never both used
       question: "Name a reason a person might wake up at 2:00 in the morning.",
       answers: [
         { text: "Nature's call", points: 44 },
@@ -213,7 +212,6 @@ window.GAME_DATA = {
       ],
     },
     {
-      id: "wake-at-2am", // same survey as the 2:00 AM question in `pool`: never both used
       question: "Name a reason someone might wake up at 2am.",
       answers: [
         { text: "Bathroom", points: 24 },
