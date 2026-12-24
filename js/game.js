@@ -342,6 +342,40 @@
 
   // ---------- sound (synthesized with Web Audio — no audio files needed) ----------
   let ctx = null;
+
+  /*
+   * The "wrong answer" buzzer for a strike: three clashing low tones (slightly out of tune with
+   * each other, so they rasp), run through distortion for grit. It holds at full volume, sags
+   * a little in pitch and then cuts off, like a game-show buzzer, instead of fading out.
+   */
+  function buzzer(ac, dest, t0, dur = 0.85, vol = 0.42) {
+    const out = ac.createGain();
+    out.gain.setValueAtTime(0, t0);
+    out.gain.linearRampToValueAtTime(vol, t0 + 0.012);
+    out.gain.setValueAtTime(vol, t0 + dur - 0.06);
+    out.gain.linearRampToValueAtTime(0.0001, t0 + dur);
+
+    const drive = ac.createWaveShaper(); // soft clipping adds the raspy edge
+    const curve = new Float32Array(1024);
+    for (let i = 0; i < curve.length; i++) curve[i] = Math.tanh(3.5 * (i / (curve.length - 1) * 2 - 1));
+    drive.curve = curve;
+    const tone = ac.createBiquadFilter(); // takes the fizz off the top so it isn't painful
+    tone.type = "lowpass";
+    tone.frequency.value = 2600;
+    drive.connect(tone).connect(out).connect(dest);
+
+    [[146, "square", 0.32], [154, "sawtooth", 0.32], [73, "square", 0.36]].forEach(([f, type, g]) => {
+      const o = ac.createOscillator();
+      const og = ac.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(f, t0);
+      o.frequency.linearRampToValueAtTime(f * 0.9, t0 + dur);
+      og.gain.value = g;
+      o.connect(og).connect(drive);
+      o.start(t0);
+      o.stop(t0 + dur + 0.05);
+    });
+  }
   const Sound = {
     enabled: false,
     unlock() {
@@ -367,8 +401,7 @@
       const T = Sound.tone;
       switch (type) {
         case "reveal": T(880, 0, 0.5); T(1320, 0.08, 0.7, "sine", 0.18); break;
-        case "strike":
-          T(110, 0, 0.9, "sawtooth", 0.22); T(116, 0, 0.9, "square", 0.12); break;
+        case "strike": buzzer(ctx, ctx.destination, ctx.currentTime); break;
         case "strike-soft": T(140, 0, 0.5, "sawtooth", 0.18); break;
         case "duplicate": T(400, 0, 0.12, "square", 0.15); T(400, 0.18, 0.12, "square", 0.15); break;
         case "award": [523, 659, 784, 1047].forEach((f, i) => T(f, i * 0.12, 0.5, "triangle", 0.22)); break;
@@ -419,6 +452,7 @@
   }
 
   window.Game = Game;
+  Sound.buzzer = buzzer; // exposed so the sound can be rendered to a file for testing
   window.Sound = Sound;
   window.GameUtil = { onEvent, installShortcuts, escapeHtml };
 })();
