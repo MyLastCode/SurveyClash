@@ -326,5 +326,16 @@ window.GAME_DATA = {
         { text: "Taking out the trash", points: 8 },
       ],
     },
+    {
+      question: "Name something that always takes longer than expected.",
+      answers: [
+        { text: "DMV", points: 35 },
+        { text: "Doctor's office", points: 28 },
+        { text: "Cooking", points: 18 },
+        { text: "Traffic", points: 10 },
+        { text: "\"Quick\" errand", points: 6 },
+        { text: "5 more minutes", points: 3 },
+      ],
+    },
   ],
 };
