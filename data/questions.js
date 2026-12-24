@@ -5,6 +5,7 @@
  *
  *  - title:       Shown on the board.
  *  - subtitle:    Optional smaller line under the title (leave "" for none).
+ *  - tagline:     The line under the title on the board's title screen.
  *  - theme:       "christmas" (snowy holiday scene) or "classic" (plain).
  *
  *  - games:       The games you can run. Each one has its own Host Console and
@@ -55,6 +56,7 @@
 window.GAME_DATA = {
   title: "Survey Showdown",
   subtitle: "Holiday Edition",
+  tagline: "We surveyed the back room and OGP team. The top answers are on the board.",
   theme: "christmas",
 
   games: [

@@ -101,6 +101,7 @@
   const DATA = {
     title: RAW.title,
     subtitle: RAW.subtitle,
+    tagline: RAW.tagline,
     theme: RAW.theme,
     game: GAME,
     games: GAMES,

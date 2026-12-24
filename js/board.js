@@ -9,6 +9,7 @@
   $("startTitle").textContent = D.title + (D.gameName ? " · " + D.gameName : "");
   $("gameTitle").textContent = D.title;
   $("lightningLabel").textContent = "⚡ Lightning Round" + (D.gameName ? " · " + D.gameName : "");
+  if (D.tagline) $("tagline").textContent = D.tagline;
   $("gameSubtitle").textContent = [D.subtitle, D.gameName].filter(Boolean).join(" · ");
 
   // ----- scale the fixed 1600x900 board to fit the window (see .board in style.css) -----
