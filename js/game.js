@@ -230,16 +230,33 @@
     toggleQuestion() { commit((s) => { s.showQuestion = !s.showQuestion; }); },
 
     // rounds
+    /**
+     * Go to round n. Each round keeps its own board (reveals, strikes, award), so going back
+     * to a round and forward again loses nothing and a bank can't be awarded twice.
+     */
     goRound(n) {
       n = Math.max(0, Math.min(DATA.rounds.length - 1, n));
-      commit((s) => { s.round = n; s.r = freshRound(); s.phase = "round"; }, { type: "newround" });
+      if (state.phase === "round" && n === state.round) return;
+      commit((s) => {
+        s.saved = s.saved || {};
+        s.saved[s.round] = s.r;
+        s.round = n;
+        s.r = s.saved[n] || freshRound();
+        s.phase = "round";
+      }, { type: "newround" });
     },
+    // Next / previous only move between the title and the rounds. In the Lightning Round and on
+    // the winner screen they do nothing, so a stray key press can't pull the board back to a
+    // round; use the tabs in the Host Console to change sections.
     nextRound() {
-      if (state.phase !== "round") return Game.goRound(state.phase === "title" ? 0 : state.round);
+      if (state.phase === "title") return Game.goRound(0);
+      if (state.phase !== "round") return;
       if (state.round >= DATA.rounds.length - 1) return Game.setPhase("lightning");
       Game.goRound(state.round + 1);
     },
-    prevRound() { Game.goRound(state.round - 1); },
+    prevRound() {
+      if (state.phase === "round" && state.round > 0) Game.goRound(state.round - 1);
+    },
     resetRound() { commit((s) => { s.r = freshRound(); }); },
 
     reveal(i) {
@@ -438,6 +455,9 @@
       const tag = (e.target.tagName || "").toLowerCase();
       if (tag === "input" || tag === "textarea" || tag === "select" || e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key;
+      // Answer, strike and award keys only work during a round (not on the title, Lightning or winner screens).
+      const inRound = state.phase === "round";
+      if (!inRound && /^([1-8]|[xXbBcCrR\[\]qQ])$/.test(k)) { e.preventDefault(); return; }
       if (/^[1-8]$/.test(k)) { Game.toggle(Number(k) - 1); }
       else if (k === "x" || k === "X") { Game.strike(); }
       else if (k === "b" || k === "B") { Game.buzz(); }

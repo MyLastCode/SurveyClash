@@ -61,9 +61,11 @@ Progress is saved automatically, so you won't lose the game if you refresh. Use 
 | `C` | Clear strikes |
 | `R` | Reveal remaining answers (no points) |
 | `[` / `]` | Award bank to left / right team |
-| `→` or `N` / `←` | Next / previous round |
+| `→` or `N` / `←` | Next / previous round. Each round keeps its board, so going back loses nothing |
 | `Q` | Show / hide the question on the board |
 | `F` / double-click | Full screen on/off (Board). The Host Console has a ⛶ Full screen button |
+
+The answer, strike and award keys only work during a round. On the title, Lightning and winner screens they do nothing, and so do `→`/`←` (use the Host Console tabs), so a stray key press can't disturb the board.
 
 ## Christmas theme
 
