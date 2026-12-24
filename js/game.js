@@ -344,38 +344,45 @@
   let ctx = null;
 
   /*
-   * The "wrong answer" buzzer for a strike: three clashing low tones (slightly out of tune with
-   * each other, so they rasp), run through distortion for grit. It holds at full volume, sags
-   * a little in pitch and then cuts off, like a game-show buzzer, instead of fading out.
+   * The "wrong answer" buzzer for a strike: a flat, nasal "EHHHH". Two bright buzzy tones a
+   * few Hz apart (so they rattle against each other) plus a quieter one an octave down for
+   * body. Filters boost the nasal "eh" frequencies. It holds one pitch at full volume for
+   * about a second and then cuts off hard.
    */
-  function buzzer(ac, dest, t0, dur = 0.85, vol = 0.42) {
+  function buzzer(ac, dest, t0, dur = 1.0, vol = 0.18) {
     const out = ac.createGain();
     out.gain.setValueAtTime(0, t0);
-    out.gain.linearRampToValueAtTime(vol, t0 + 0.012);
-    out.gain.setValueAtTime(vol, t0 + dur - 0.06);
+    out.gain.linearRampToValueAtTime(vol, t0 + 0.008);
+    out.gain.setValueAtTime(vol, t0 + dur - 0.03);
     out.gain.linearRampToValueAtTime(0.0001, t0 + dur);
 
-    const drive = ac.createWaveShaper(); // soft clipping adds the raspy edge
+    const drive = ac.createWaveShaper(); // hard-ish clipping: the harsh buzz
     const curve = new Float32Array(1024);
-    for (let i = 0; i < curve.length; i++) curve[i] = Math.tanh(3.5 * (i / (curve.length - 1) * 2 - 1));
+    for (let i = 0; i < curve.length; i++) curve[i] = Math.tanh(5 * (i / (curve.length - 1) * 2 - 1));
     drive.curve = curve;
-    const tone = ac.createBiquadFilter(); // takes the fizz off the top so it isn't painful
-    tone.type = "lowpass";
-    tone.frequency.value = 2600;
-    drive.connect(tone).connect(out).connect(dest);
+    // nasal "eh" resonances
+    const nasal1 = ac.createBiquadFilter();
+    nasal1.type = "peaking"; nasal1.frequency.value = 950; nasal1.Q.value = 2.5; nasal1.gain.value = 10;
+    const nasal2 = ac.createBiquadFilter();
+    nasal2.type = "peaking"; nasal2.frequency.value = 2300; nasal2.Q.value = 3; nasal2.gain.value = 7;
+    const scoop = ac.createBiquadFilter(); // thin out the low end so it sounds nasal, not growly
+    scoop.type = "highpass"; scoop.frequency.value = 180;
+    const top = ac.createBiquadFilter(); // keep it from being shrill
+    top.type = "lowpass"; top.frequency.value = 5000;
+    drive.connect(scoop).connect(nasal1).connect(nasal2).connect(top).connect(out).connect(dest);
 
-    [[146, "square", 0.32], [154, "sawtooth", 0.32], [73, "square", 0.36]].forEach(([f, type, g]) => {
+    [[233, "sawtooth", 0.3], [236.5, "square", 0.22], [116.5, "square", 0.16]].forEach(([f, type, g]) => {
       const o = ac.createOscillator();
       const og = ac.createGain();
       o.type = type;
-      o.frequency.setValueAtTime(f, t0);
-      o.frequency.linearRampToValueAtTime(f * 0.9, t0 + dur);
+      o.frequency.value = f; // steady pitch: no slide
       og.gain.value = g;
       o.connect(og).connect(drive);
       o.start(t0);
       o.stop(t0 + dur + 0.05);
     });
   }
+
   const Sound = {
     enabled: false,
     unlock() {
