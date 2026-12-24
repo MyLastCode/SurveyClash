@@ -38,9 +38,9 @@
  *  - lightningPool (optional): Fast Money questions, only for Lightning Rounds.
  *                 Any spots they don't fill use main-pool questions no game is using.
  *
- *  - group (optional, on a pool question) + perGame: e.g. tag the store questions
- *                 group: "walmart" and set perGame: { walmart: 1 } so every game
- *                 gets exactly one of them, in a random round.
+ *  - group (optional, on a pool question) + perGame (optional): e.g. tag some
+ *                 questions group: "work" and set perGame: { work: 1 } so every
+ *                 game gets exactly one of them, in a random round.
  *
  *  - id (optional, on any question): give two questions the same id when they're
  *                 basically the same question. Only one of them will be used.
@@ -64,10 +64,6 @@ window.GAME_DATA = {
   ],
 
   multipliers: [1, 2, 3],
-
-  // How many main-round questions each game gets from a group (questions tagged with `group`).
-  // Grouped questions are only used this way, never to fill other spots.
-  perGame: { walmart: 1 },
 
   lightning: {
     target: 200,
@@ -227,55 +223,6 @@ window.GAME_DATA = {
       ],
     },
 
-    // ---- Walmart specific ----
-    // These came without survey numbers, so they use set points (40/30/20/10 etc.) on purpose.
-    { // set points, no survey counts
-      group: "walmart",
-      question: "Name something you never want to say to Seanna.",
-      answers: [
-        { text: "This driver said they are missing an order", points: 60 },
-        { text: "I've got to leave early today", points: 40 },
-      ],
-    },
-    { // set points, no survey counts
-      group: "walmart",
-      question: "How many cars would be checked in on the screen before a TL takes out an order?",
-      answers: [
-        { text: "6", points: 40 },
-        { text: "5", points: 30 },
-        { text: "7", points: 20 },
-        { text: "8", points: 10 },
-      ],
-    },
-    { // set points, no survey counts
-      group: "walmart",
-      question: "If you can't find Seth in the backroom, where could he be?",
-      answers: [
-        { text: "The bathroom", points: 40 },
-        { text: "Getting something to eat", points: 30 },
-        { text: "His car", points: 20 },
-        { text: "McDonald's", points: 10 },
-      ],
-    },
-    { // set points, no survey counts
-      group: "walmart",
-      question: "Biggest pet peeve if you're picking?",
-      answers: [
-        { text: "Customers", points: 40 },
-        { text: "Printer failure", points: 30 },
-        { text: "Pallets / carts blocking the way", points: 20 },
-        { text: "Spills", points: 10 },
-      ],
-    },
-    { // set points, no survey counts
-      group: "walmart",
-      question: "Name something you hate to see when taking an order out.",
-      answers: [
-        { text: "A completely full or messy trunk", points: 50 },
-        { text: "An order full of water or heavy items", points: 30 },
-        { text: "Jennifer Barton", points: 20 },
-      ],
-    },
   ],
 
   // Fast Money: questions only for Lightning Rounds (same format as `pool`). 15 are needed

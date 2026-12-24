@@ -23,7 +23,7 @@ This is a survey-says party game for an office holiday event, in the same style 
 | Multiple games (Game 1, Game 2, Final), each with its own state | ✅ `?game=<id>`; separate localStorage key and BroadcastChannel per game |
 | Question pool dealt across games with no repeats | ✅ Seeded shuffle in `deal()` in `js/game.js` |
 | 3 rounds + Lightning Round per game | ✅ Set by `multipliers` in `questions.js` |
-| Real survey answers from coworkers | ✅ 18 main-round questions + 14 Fast Money questions. The 5 Walmart-specific questions use set points (no survey counts), as the user chose |
+| Real survey answers from coworkers | ✅ 13 general main-round questions + 14 Fast Money questions (Walmart questions removed; an updated set is coming) |
 
 ## Run it locally
 
@@ -52,7 +52,7 @@ docs/                   README screenshots
 ### Key design decisions
 
 - **Games:** `games` in `questions.js` lists the games. The page picks one with `?game=<id>` (default: the first). `js/game.js` builds `Game.DATA` for that game (its teams, its 3 rounds and its Lightning questions), so `board.js` and `host.js` only ever see one game.
-- **Question pool:** `deal()` shuffles `pool` with `seed` and deals each game the next unused questions (all games' rounds first, then the Lightning Rounds from `lightningPool`, then leftover `pool` questions). Questions sharing an `id` count as one. `perGame` gives each game a quota from a `group` (one Walmart question per game); grouped questions never fill other spots. It depends only on `questions.js`, so separate computers get the same split. If the pool is short, it starts over but skips questions the same game already has, and the Host Console shows a warning.
+- **Question pool:** `deal()` shuffles `pool` with `seed` and deals each game the next unused questions (all games' rounds first, then the Lightning Rounds from `lightningPool`, then leftover `pool` questions). Questions sharing an `id` count as one. Optional `perGame` gives each game a quota from a `group`; grouped questions never fill other spots. It depends only on `questions.js`, so separate computers get the same split. If the pool is short, it starts over but skips questions the same game already has, and the Host Console shows a warning.
 - **State and sync:** each game's state is one JSON object in `localStorage` (key `survey-showdown-state-v2-<game id>`), on its own BroadcastChannel. Changes go out to other windows with `BroadcastChannel`, with the `storage` event as a fallback. Every change goes through `commit()` in `js/game.js`. One-time effects (sounds, the strike X, confetti) are sent as `state.event` with a unique id, so each window plays them only once.
 - **Saved progress resets when the questions change:** the state stores a hash of `GAME_DATA`. Editing `questions.js` resets saved progress automatically.
 - **Scoring:** each revealed answer is marked `"scored"` (counts toward the bank) or `"shown"` (revealed after the bank was awarded, so it adds nothing). The bank = the sum of scored points × the round's multiplier. When the bank is awarded, its value is frozen in `awardedPoints`, and **Undo** reverses it.
